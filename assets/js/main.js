@@ -100,11 +100,11 @@
   function toggleDrawer(forceState) {
     if (!hamburger || !drawer) return;
     const isOpen = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('is-open');
+    document.documentElement.classList.toggle('sd-drawer-open', isOpen);
     drawer.classList.toggle('is-open', isOpen);
     hamburger.classList.toggle('is-open', isOpen);
     hamburger.setAttribute('aria-expanded', String(isOpen));
     drawer.setAttribute('aria-hidden', String(!isOpen));
-    document.body.style.overflow = isOpen ? 'hidden' : '';
   }
 
   if (hamburger && drawer) {
@@ -163,6 +163,30 @@
         });
       }
 
+      if (isOpen) {
+        item.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        panel.style.maxHeight = null;
+      } else {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ========================================================================
+     5b. Footer Accordion (Mobile <= 720px)
+     ======================================================================== */
+  const footerMobileMq = window.matchMedia('(max-width: 720px)');
+  document.querySelectorAll('.sd-footer-accordion-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!footerMobileMq.matches) return;
+      const item = btn.closest('.sd-footer-accordion');
+      const panel = item ? item.querySelector('.sd-footer-accordion-panel') : null;
+      if (!item || !panel) return;
+
+      const isOpen = item.classList.contains('is-open');
       if (isOpen) {
         item.classList.remove('is-open');
         btn.setAttribute('aria-expanded', 'false');

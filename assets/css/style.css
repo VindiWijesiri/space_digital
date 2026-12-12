@@ -91,6 +91,8 @@ html.sd-skip-preloader body.sd-loading {
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -99,7 +101,7 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.3s ease, color 0.3s ease;
   -webkit-font-smoothing: antialiased;
 }
@@ -379,14 +381,32 @@ button, input, select, textarea {
 }
 
 .sd-header {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 1001;
+  width: 100%;
   background: var(--bg-glass);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-color);
   transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+html.sd-drawer-open,
+html.sd-drawer-open body {
+  overflow: hidden;
+}
+
+html.sd-drawer-open .sd-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1001;
+  background: var(--bg-primary);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .sd-header.is-scrolled {
@@ -406,7 +426,8 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  flex-shrink: 0;
+  min-width: 0;
+  flex-shrink: 1;
 }
 
 .sd-logo-frame {
@@ -433,6 +454,7 @@ button, input, select, textarea {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
+  min-width: 0;
 }
 
 .sd-brand-name {
@@ -489,12 +511,14 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 /* Theme Switcher */
 .sd-theme-toggle {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   height: 37px;
   padding: 0 12px;
@@ -506,6 +530,10 @@ button, input, select, textarea {
   font-family: var(--font-heading);
   font-size: 0.8rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  -webkit-appearance: none;
+  appearance: none;
   transition: all var(--transition-fast);
 }
 
@@ -532,6 +560,9 @@ html[data-theme="light"] .sd-icon-moon { display: inline-flex; color: var(--sd-r
   background: var(--bg-card);
   cursor: pointer;
   padding: 0 9px;
+  flex-shrink: 0;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .sd-hamburger span {
@@ -550,17 +581,25 @@ html[data-theme="light"] .sd-icon-moon { display: inline-flex; color: var(--sd-r
 /* Mobile Drawer */
 .sd-mobile-drawer {
   position: fixed;
-  inset: 72px 0 0 0;
-  z-index: 999;
+  top: 72px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
   background: var(--bg-primary);
   transform: translateX(100%);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s ease;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   border-top: 1px solid var(--border-color);
 }
 
 .sd-mobile-drawer.is-open {
   transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .sd-mobile-drawer-inner {
@@ -1635,6 +1674,42 @@ html[data-theme="light"] .sd-icon-moon { display: inline-flex; color: var(--sd-r
   margin-bottom: 14px;
 }
 
+.sd-footer-accordion-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: default;
+}
+
+.sd-footer-accordion-icon {
+  display: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(229, 19, 31, 0.14);
+  color: var(--sd-red);
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+@media (min-width: 721px) {
+  .sd-footer-accordion-panel {
+    max-height: none !important;
+    overflow: visible;
+  }
+}
+
 .sd-footer-links,
 .sd-footer-contact {
   list-style: none;
@@ -1900,11 +1975,62 @@ html[data-theme="light"] .sd-icon-moon { display: inline-flex; color: var(--sd-r
 }
 
 @media (max-width: 720px) {
+  .sd-container {
+    padding: 0 16px;
+  }
   .sd-topbar-left {
     display: none;
   }
   .sd-topbar-inner {
     justify-content: center;
+  }
+  .sd-topbar-right {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 8px;
+    font-size: 0.72rem;
+  }
+  .sd-topbar-link {
+    white-space: nowrap;
+  }
+  .sd-header-inner {
+    height: 64px;
+    gap: 10px;
+  }
+  .sd-header .sd-brand {
+    gap: 9px;
+  }
+  .sd-header .sd-logo-frame {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+  }
+  .sd-header .sd-brand-name {
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+  .sd-header .sd-brand-tag {
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sd-header-actions {
+    gap: 8px;
+  }
+  .sd-theme-toggle {
+    height: 36px;
+    padding: 0 10px;
+    font-size: 0.74rem;
+  }
+  .sd-hamburger {
+    width: 38px;
+    height: 38px;
+    padding: 0 8px;
+  }
+  .sd-mobile-drawer {
+    top: 64px;
   }
   .sd-section {
     padding: 54px 0;
@@ -1917,6 +2043,46 @@ html[data-theme="light"] .sd-icon-moon { display: inline-flex; color: var(--sd-r
   .sd-footer-top,
   .sd-deck-bento {
     grid-template-columns: 1fr;
+  }
+  .sd-footer-top {
+    gap: 0;
+    padding-bottom: 24px;
+  }
+  .sd-footer-brand-col {
+    margin-bottom: 22px;
+  }
+  .sd-footer-accordion {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .sd-footer-accordion + .sd-footer-accordion {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .sd-footer-accordion .sd-footer-heading {
+    margin-bottom: 0;
+  }
+  .sd-footer-accordion-trigger {
+    padding: 15px 0;
+    cursor: pointer;
+  }
+  .sd-footer-accordion-icon {
+    display: grid;
+  }
+  .sd-footer-accordion.is-open .sd-footer-accordion-icon {
+    transform: rotate(45deg);
+    background: var(--sd-red);
+    color: #FFFFFF;
+  }
+  .sd-footer-accordion-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.32s ease;
+  }
+  .sd-footer-accordion .sd-footer-links {
+    padding-bottom: 16px;
+    gap: 11px;
+  }
+  .sd-footer-col:not(.sd-footer-accordion) {
+    margin-top: 24px;
   }
   .sd-hero {
     padding: 40px 0 52px;
@@ -1952,5 +2118,15 @@ html[data-theme="light"] .sd-icon-moon { display: inline-flex; color: var(--sd-r
   .sd-quote-builder,
   .sd-modal-dialog {
     padding: 20px;
+  }
+}
+
+@media (max-width: 390px) {
+  .sd-theme-toggle {
+    width: 36px;
+    padding: 0;
+  }
+  .sd-theme-label {
+    display: none;
   }
 }

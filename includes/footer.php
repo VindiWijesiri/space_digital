@@ -22,27 +22,45 @@
           </div>
         </div>
 
-        <div class="sd-footer-col">
-          <h3 class="sd-footer-heading">Quick Links</h3>
-          <ul class="sd-footer-links">
-            <li><a href="index.php">Home</a></li>
-            <li><a href="about.php">About</a></li>
-            <li><a href="services.php">Services</a></li>
-            <li><a href="plans.php">Plans</a></li>
-            <li><a href="faq.php">FAQs</a></li>
-            <li><a href="contact.php">Contact</a></li>
-          </ul>
+        <div class="sd-footer-col sd-footer-accordion">
+          <h3 class="sd-footer-heading">
+            <button type="button" class="sd-footer-accordion-trigger" aria-expanded="false" aria-controls="sd-footer-quick-links">
+              <span>Quick Links</span>
+              <span class="sd-footer-accordion-icon" aria-hidden="true">
+                <?= renderIcon('plus', 'sd-svg-xs') ?>
+              </span>
+            </button>
+          </h3>
+          <div class="sd-footer-accordion-panel" id="sd-footer-quick-links">
+            <ul class="sd-footer-links">
+              <li><a href="index.php">Home</a></li>
+              <li><a href="about.php">About</a></li>
+              <li><a href="services.php">Services</a></li>
+              <li><a href="plans.php">Plans</a></li>
+              <li><a href="faq.php">FAQs</a></li>
+              <li><a href="contact.php">Contact</a></li>
+            </ul>
+          </div>
         </div>
 
-        <div class="sd-footer-col">
-          <h3 class="sd-footer-heading">Social Links</h3>
-          <ul class="sd-footer-links">
-            <li><a href="<?= e(SOCIAL_LINKS['facebook']) ?>" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-            <li><a href="<?= e(SOCIAL_LINKS['instagram']) ?>" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="<?= e(SOCIAL_LINKS['tiktok']) ?>" target="_blank" rel="noopener noreferrer">TikTok</a></li>
-            <li><a href="<?= e(SOCIAL_LINKS['youtube']) ?>" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-            <li><a href="<?= e(buildWhatsAppUrl('Hi Space Digital, I visited your website and would like to inquire.')) ?>" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-          </ul>
+        <div class="sd-footer-col sd-footer-accordion">
+          <h3 class="sd-footer-heading">
+            <button type="button" class="sd-footer-accordion-trigger" aria-expanded="false" aria-controls="sd-footer-social-links">
+              <span>Social Links</span>
+              <span class="sd-footer-accordion-icon" aria-hidden="true">
+                <?= renderIcon('plus', 'sd-svg-xs') ?>
+              </span>
+            </button>
+          </h3>
+          <div class="sd-footer-accordion-panel" id="sd-footer-social-links">
+            <ul class="sd-footer-links">
+              <li><a href="<?= e(SOCIAL_LINKS['facebook']) ?>" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+              <li><a href="<?= e(SOCIAL_LINKS['instagram']) ?>" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+              <li><a href="<?= e(SOCIAL_LINKS['tiktok']) ?>" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+              <li><a href="<?= e(SOCIAL_LINKS['youtube']) ?>" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+              <li><a href="<?= e(buildWhatsAppUrl('Hi Space Digital, I visited your website and would like to inquire.')) ?>" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            </ul>
+          </div>
         </div>
 
         <div class="sd-footer-col">
